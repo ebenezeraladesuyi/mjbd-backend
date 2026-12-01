@@ -6,6 +6,12 @@ import rateLimit from "express-rate-limit";
 import { env } from "./config/env.js";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler.js";
 import authRouter from "./routes/auth.routes.js";
+import uploadRouter from "./routes/upload.routes.js";
+import productRouter from "./routes/product.routes.js";
+import regionRouter from "./routes/region.routes.js";
+import orderRouter from "./routes/order.routes.js";
+import paymentRouter from "./routes/payment.routes.js";
+import trackRouter from "./routes/track.routes.js";
 
 export function createApp() {
   const app = express();
@@ -50,12 +56,12 @@ export function createApp() {
 
   
   app.use("/api/auth", authRouter);
-  
-  // app.use("/api/products", productRoutes);
-  // app.use("/api/orders", orderRoutes);
-  // app.use("/api/payments", paymentRoutes);
-  // app.use("/api/regions", regionRoutes);
-  // app.use("/api/track", trackRoutes);
+  app.use("/api/upload", uploadRouter);
+  app.use("/api/products", productRouter);
+  app.use("/api/regions", regionRouter);
+  app.use("/api/orders", orderRouter);
+  app.use("/api/payments", paymentRouter);
+  app.use("/api/track", trackRouter);
 
   // 404 + error handling (must be last)
   app.use(notFoundHandler);

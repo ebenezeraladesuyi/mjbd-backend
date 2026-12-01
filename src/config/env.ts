@@ -15,20 +15,24 @@ const schema = z.object({
 
   PAYSTACK_SECRET_KEY: z.string().min(1),
   PAYSTACK_PUBLIC_KEY: z.string().min(1),
-  PAYSTACK_WEBHOOK_SECRET: z.string().min(1),
+//   PAYSTACK_WEBHOOK_SECRET: z.string().min(1),
 
   CLOUDINARY_CLOUD_NAME: z.string().min(1),
   CLOUDINARY_API_KEY: z.string().min(1),
   CLOUDINARY_API_SECRET: z.string().min(1),
 
-  MAIL_HOST: z.string().min(1),
-  MAIL_PORT: z.coerce.number(),
-  MAIL_SECURE: z
-    .string()
-    .default("false")
-    .transform((v) => v === "true"),
-  MAIL_USER: z.string().email(),
-  MAIL_PASS: z.string().min(1),
+//   MAIL_HOST: z.string().min(1),
+//   MAIL_PORT: z.coerce.number(),
+//   MAIL_SECURE: z
+//     .string()
+//     .default("false")
+//     .transform((v) => v === "true"),
+//   MAIL_USER: z.string().email(),
+//   MAIL_PASS: z.string().min(1),
+//   COMPANY_EMAIL: z.string().email(),
+
+  BREVO_API_KEY: z.string().min(1),
+  MAIL_FROM: z.string().email(),
   COMPANY_EMAIL: z.string().email(),
 
   SEED_SUPERADMIN_EMAIL: z.string().email(),
