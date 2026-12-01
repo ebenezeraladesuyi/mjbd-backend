@@ -1,12 +1,6 @@
 import { Schema, model, Document } from "mongoose";
 import { PRODUCT_COLORS, PRODUCT_SIZES, type ProductCategory, type ProductColor, type ProductSize } from "../types/index.js";
-// import {
-//   ProductCategory,
-//   ProductColor,
-//   ProductSize,
-//   PRODUCT_COLORS,
-//   PRODUCT_SIZES,
-// } from "../types";
+
 
 export interface IProduct extends Document {
   name: string;
