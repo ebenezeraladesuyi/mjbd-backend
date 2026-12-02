@@ -9,7 +9,9 @@ export interface IOrderItem {
   size: ProductSize;
   quantity: number;
   placement: InscriptionPlacement; 
-  inscription?: string;
+//   inscription?: string;
+  frontInscription?: string;
+  backInscription?: string;
   unitPrice: number;
   lineTotal: number;
 }
@@ -57,7 +59,9 @@ const orderItemSchema = new Schema<IOrderItem>(
         enum: ["Front", "Back", "FrontAndBack"],
         required: true,
     },
-    inscription: { type: String, default: "" },
+    // inscription: { type: String, default: "" },
+    frontInscription: { type: String, default: "" },
+    backInscription:  { type: String, default: "" },
     unitPrice: { type: Number, required: true, min: 0 },
     lineTotal: { type: Number, required: true, min: 0 },
   },

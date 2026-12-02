@@ -11,14 +11,56 @@ import { sendNewOrderToCompany, sendOrderConfirmationToCustomer, sendStatusUpdat
 import { env } from "../config/env.js";
 import { PRODUCT_COLORS, PRODUCT_SIZES, ORDER_STATUSES, type ProductColor, type ProductSize, type InscriptionPlacement } from "../types/index.js";
 
-const orderItemSchema = z.object({
-  productId: z.string(),
-  color: z.enum(PRODUCT_COLORS as [string, ...string[]]),
-  size: z.enum(PRODUCT_SIZES as [string, ...string[]]),
-  quantity: z.number().int().min(1),
-  placement: z.enum(["Front", "Back", "FrontAndBack"]),
-  inscription: z.string().max(500).optional(),
-});
+// const orderItemSchema = z.object({
+//   productId: z.string(),
+//   color: z.enum(PRODUCT_COLORS as [string, ...string[]]),
+//   size: z.enum(PRODUCT_SIZES as [string, ...string[]]),
+//   quantity: z.number().int().min(1),
+//   placement: z.enum(["Front", "Back", "FrontAndBack"]),
+//   inscription: z.string().max(500).optional(),
+// });
+
+const orderItemSchema = z
+  .object({
+    productId: z.string(),
+    color: z.custom<ProductColor>(
+      (v) => typeof v === "string" && PRODUCT_COLORS.includes(v as ProductColor),
+      { message: "Invalid color" }
+    ),
+    size: z.custom<ProductSize>(
+      (v) => typeof v === "string" && PRODUCT_SIZES.includes(v as ProductSize),
+      { message: "Invalid size" }
+    ),
+    quantity: z.number().int().min(1),
+    placement: z.custom<InscriptionPlacement>(
+      (v) => v === "Front" || v === "Back" || v === "FrontAndBack",
+      { message: "Invalid placement" }
+    ),
+    frontInscription: z.string().max(500).optional(),
+    backInscription: z.string().max(500).optional(),
+  })
+  .superRefine((item, ctx) => {
+    if (
+      (item.placement === "Front" || item.placement === "FrontAndBack") &&
+      !item.frontInscription?.trim()
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["frontInscription"],
+        message: "Front inscription is required for this placement",
+      });
+    }
+    if (
+      (item.placement === "Back" || item.placement === "FrontAndBack") &&
+      !item.backInscription?.trim()
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["backInscription"],
+        message: "Back inscription is required for this placement",
+      });
+    }
+  });
 
 // const orderItemSchema = z.object({
 //   productId: z.string(),
@@ -60,11 +102,6 @@ export const createOrder = asyncHandler(async (req: Request, res: Response) => {
   const body = createOrderSchema.parse(req.body);
 
   // 1. Compute pricing from DB (never trust client prices)
-//   const computed = await computeOrder({
-//     rawItems: body.items,
-//     country: body.customer.country,
-//     state: body.customer.state,
-//   });
 const computed = await computeOrder({
   rawItems: body.items.map((i) => ({
     ...i,
@@ -226,7 +263,9 @@ export async function fulfillPaidOrder(orderId: string) {
       size: i.size,
       quantity: i.quantity,
       placement: i.placement,
-      inscription: i.inscription,
+    //   inscription: i.inscription,
+      frontInscription: i.frontInscription,
+      backInscription: i.backInscription,
       lineTotal: i.lineTotal,
     })),
     total: order.total,

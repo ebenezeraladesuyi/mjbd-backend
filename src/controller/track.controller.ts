@@ -33,9 +33,13 @@ export const trackOrder = asyncHandler(async (req: Request, res: Response) => {
   const orderId = String(req.params.orderId ?? "");
   if (!orderId) throw ApiError.badRequest("Order ID is required");
 
-  const order = await Order.findOne({ orderId, paid: true }).select(
-    "orderId customer.name customer.country customer.state status statusHistory items.productName items.category items.color items.size items.quantity items.placement total createdAt"
-  );
+//   const order = await Order.findOne({ orderId, paid: true }).select(
+//     "orderId customer.name customer.country customer.state status statusHistory items.productName items.category items.color items.size items.quantity items.placement total createdAt"
+//   );
+
+const order = await Order.findOne({ orderId, paid: true }).select(
+  "orderId customer.name customer.country customer.state status statusHistory items.productName items.category items.color items.size items.quantity items.placement items.frontInscription items.backInscription total createdAt"
+);
 
   if (!order) throw ApiError.notFound("Order not found or not yet paid");
 

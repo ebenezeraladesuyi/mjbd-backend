@@ -37,7 +37,17 @@ async function sendMail(params: MailParams): Promise<void> {
 export async function sendNewOrderToCompany(order: {
   orderId: string;
   customer: { name: string; email: string; phone: string; address: string; country: string; state?: string };
-  items: Array<{ productName: string; color: string; size: string; quantity: number; placement: string; inscription?: string; lineTotal: number }>;
+  items: Array<{ 
+    productName: string; 
+    color: string; 
+    size: string; 
+    quantity: number; 
+    placement: string; 
+    frontInscription?: string;
+    backInscription?: string;
+    // inscription?: string; 
+    lineTotal: number 
+  }>;
   total: number;
 }) {
   const itemsHtml = order.items
@@ -47,7 +57,13 @@ export async function sendNewOrderToCompany(order: {
         <td style="padding:6px 8px;border-bottom:1px solid #eee">${i.productName}</td>
         <td style="padding:6px 8px;border-bottom:1px solid #eee">${i.color} / ${i.size}</td>
         <td style="padding:6px 8px;border-bottom:1px solid #eee">${i.quantity}</td>
-        <td style="padding:6px 8px;border-bottom:1px solid #eee">${i.placement}${i.inscription ? ` — "${i.inscription}"` : ""}</td>
+        <td style="padding:6px 8px;border-bottom:1px solid #eee">
+          ${i.placement}${
+            i.frontInscription ? ` · <strong>Front:</strong> "${i.frontInscription}"` : ""
+          }${
+            i.backInscription  ? ` · <strong>Back:</strong> "${i.backInscription}"`  : ""
+          }
+        </td>
         <td style="padding:6px 8px;border-bottom:1px solid #eee">₦${i.lineTotal.toLocaleString()}</td>
       </tr>`
     )
@@ -63,8 +79,10 @@ export async function sendNewOrderToCompany(order: {
       <p><strong>Ship to:</strong> ${order.customer.address}, ${order.customer.state ?? ""} ${order.customer.country}</p>
       <table style="width:100%;border-collapse:collapse;margin-top:12px;font-size:14px">
         <thead><tr style="background:#f5f5f5">
-          <th align="left" style="padding:8px">Product</th><th align="left" style="padding:8px">Color/Size</th>
-          <th align="left" style="padding:8px">Qty</th><th align="left" style="padding:8px">Placement</th>
+          <th align="left" style="padding:8px">Product</th>
+          <th align="left" style="padding:8px">Color/Size</th>
+          <th align="left" style="padding:8px">Qty</th>
+          <th align="left" style="padding:8px">Placement / Inscriptions</th>
           <th align="left" style="padding:8px">Total</th>
         </tr></thead>
         <tbody>${itemsHtml}</tbody>

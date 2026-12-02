@@ -18,7 +18,9 @@ export interface ResolvedItem {
   size: ProductSize;
   quantity: number;
   placement: InscriptionPlacement;
-  inscription?: string;
+  frontInscription?: string;
+  backInscription?: string;
+//   inscription?: string;
   unitPrice: number;
   lineTotal: number;
 }
@@ -41,7 +43,9 @@ export async function computeOrder(params: {
     size: ProductSize;
     quantity: number;
     placement: InscriptionPlacement;
-    inscription?: string;
+    frontInscription?: string;
+    backInscription?: string;
+    // inscription?: string;
   }>;
   country: string;
   state?: string;
@@ -64,7 +68,9 @@ export async function computeOrder(params: {
       size: raw.size,
       quantity: raw.quantity,
       placement: raw.placement,
-      inscription: raw.inscription ?? "",
+    //   inscription: raw.inscription ?? "",
+      frontInscription: raw.frontInscription ?? "",
+      backInscription: raw.backInscription ?? "",
       unitPrice,
       lineTotal,
     });
