@@ -3,6 +3,6 @@ import { trackOrder } from "../controller/track.controller.js";
 
 const trackRouter = Router();
 
-trackRouter.get("/:orderId", trackOrder);
+trackRouter.get("/:orderId/track-order", trackOrder);
 
 export default trackRouter;

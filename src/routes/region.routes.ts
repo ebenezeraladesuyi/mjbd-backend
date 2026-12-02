@@ -5,11 +5,11 @@ import { createRegion, deleteRegion, listRegions, updateRegion } from "../contro
 const regionRouter = Router();
 
 // Public
-regionRouter.get("/", listRegions);
+regionRouter.get("/list-region", listRegions);
 
 // SuperAdmin only
-regionRouter.post("/", requireAuth, requireSuperAdmin, createRegion);
-regionRouter.patch("/:id", requireAuth, requireSuperAdmin, updateRegion);
-regionRouter.delete("/:id", requireAuth, requireSuperAdmin, deleteRegion);
+regionRouter.post("/create-region", requireAuth, requireSuperAdmin, createRegion);
+regionRouter.patch("/:id/update-region", requireAuth, requireSuperAdmin, updateRegion);
+regionRouter.delete("/:id/delete-region", requireAuth, requireSuperAdmin, deleteRegion);
 
 export default regionRouter;

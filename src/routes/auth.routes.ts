@@ -10,6 +10,6 @@ authRouter.post("/login", login);
 
 authRouter.get("/me", requireAuth, me);
 
-authRouter.post("/admins", requireAuth, requireSuperAdmin, createAdmin);
+authRouter.post("/createadmins", requireAuth, requireSuperAdmin, createAdmin);
 
 export default authRouter;

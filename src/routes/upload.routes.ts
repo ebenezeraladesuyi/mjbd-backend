@@ -6,7 +6,7 @@ import { uploadImages } from "../controller/upload.controller.js";
 const uploadRouter = Router();
 
 uploadRouter.post(
-  "/",
+  "/upload-image",
   requireAuth,
   upload.array("files", 5),
   uploadImages

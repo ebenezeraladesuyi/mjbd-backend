@@ -11,14 +11,14 @@ import { requireAuth, requireSuperAdmin } from "../middleware/auth.js";
 const orderRouter = Router();
 
 // Public — checkout
-orderRouter.post("/", createOrder);
+orderRouter.post("/create-orders", createOrder);
 
 // Admin
-orderRouter.get("/", requireAuth, listOrders);
-orderRouter.get("/:id", requireAuth, getOrder);
-orderRouter.patch("/:id/status", requireAuth, updateOrderStatus);
+orderRouter.get("/list-orders", requireAuth, listOrders);
+orderRouter.get("/:id/get-order", requireAuth, getOrder);
+orderRouter.patch("/:id/update-order-status", requireAuth, updateOrderStatus);
 
 // SuperAdmin only
-orderRouter.delete("/:id", requireAuth, requireSuperAdmin, deleteOrder);
+orderRouter.delete("/:id/delete-order", requireAuth, requireSuperAdmin, deleteOrder);
 
 export default orderRouter;

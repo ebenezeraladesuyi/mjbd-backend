@@ -5,14 +5,14 @@ import { createProduct, deleteProduct, getProduct, listProducts, updateProduct }
 const productRouter = Router();
 
 // Public
-productRouter.get("/", listProducts);
-productRouter.get("/:id", getProduct);
+productRouter.get("/list-products", listProducts);
+productRouter.get("/:id/get-product", getProduct);
 
 // Admin
-productRouter.post("/", requireAuth, createProduct);
-productRouter.patch("/:id", requireAuth, updateProduct);
+productRouter.post("/create-product", requireAuth, createProduct);
+productRouter.patch("/:id/update-product", requireAuth, updateProduct);
 
 // SuperAdmin only
-productRouter.delete("/:id", requireAuth, requireSuperAdmin, deleteProduct);
+productRouter.delete("/:id/delete-product", requireAuth, requireSuperAdmin, deleteProduct);
 
 export default productRouter;
