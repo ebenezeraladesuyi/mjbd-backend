@@ -133,7 +133,7 @@ const computed = await computeOrder({
     email: body.customer.email,
     amountKobo: computed.total * 100, // NGN → kobo
     reference: orderId,               // use Order-ID as Paystack reference
-    callbackUrl: `${env.CLIENT_URL}/gallery?payment=success`,
+    callbackUrl: `${env.CLIENT_URL}/verify?payment=success`,
   });
 
   // 5. Save reference
