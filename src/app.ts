@@ -18,12 +18,13 @@ export function createApp() {
 
   // Security
   app.use(helmet());
-  app.use(
-    cors({
-      origin: env.CLIENT_URL,
-      credentials: true,
-    })
-  );
+  // app.use(
+  //   cors({
+  //     origin: env.CLIENT_URL,
+  //     credentials: true,
+  //   })
+  // );
+  app.use(cors())
 
   // Rate limiting (basic — tighten per route later)
   app.use(
