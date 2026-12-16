@@ -10,7 +10,7 @@ async function bootstrap() {
     const server = app.listen(env.PORT, () => {
         logger.info(`🚀 MJBD API running on http://localhost:${env.PORT}`);
         logger.info(`🌍 Environment: ${env.NODE_ENV}`);
-        logger.info(`🔗 Client: ${env.CLIENT_URL}`);
+        // logger.info(`🔗 Client: ${env.CLIENT_URL}`);
     });
     const shutdown = async (signal) => {
         logger.warn(`${signal} received — shutting down gracefully...`);
