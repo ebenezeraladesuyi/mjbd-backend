@@ -13,18 +13,31 @@ import orderRouter from "./routes/order.routes.js";
 import paymentRouter from "./routes/payment.routes.js";
 import trackRouter from "./routes/track.routes.js";
 
+const allowedOrigins = [
+  'https://mjbd.com.ng',
+  'https://localhost:5173'
+]
+
 export function createApp() {
   const app = express();
 
   // Security
   app.use(helmet());
-  // app.use(
-  //   cors({
-  //     origin: env.CLIENT_URL,
-  //     credentials: true,
-  //   })
-  // );
-  app.use(cors())
+  app.use(
+    cors({
+      // origin: env.CLIENT_URL,
+      // credentials: true,
+      origin: function (origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+          callback(null, true)
+        } else {
+          callback(new Error('Not allowed by CORS'))
+        }
+      },
+      credentials: true
+    })
+  );
+  // app.use(cors())
 
   // Rate limiting (basic — tighten per route later)
   app.use(
